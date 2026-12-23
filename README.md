@@ -1,12 +1,15 @@
-# Google Drive Plugin for CrossPoint
+# Google Drive Plugin for CrossNext
 
-Official repository for the Google Drive plugin for CrossPoint and reTerminal Sticky e-readers.
+Official repository for the Google Drive plugin for e-readers running **CrossNext** firmware (such as the Seeed reTerminal Sticky).
+
+> [!IMPORTANT]
+> **Stock CrossPoint and CrossFade are not supported yet.** This plugin needs folder navigation, cursor paging and OAuth token refresh, which those firmwares do not provide. On them (for example on an Xteink X3 or X4) it stops with **"Failed to fetch feed"**, even when your app keys and tokens are correct.
 
 ## Overview
 Browse folders and download ebooks and documents directly from your Google Drive account to your e-reader using OAuth 2.0 Device Authorization Flow (QR code login).
 
 - **Author:** [loitq07](https://github.com/loitq07)
-- **Compatibility:** CrossPoint / CrossNext firmware with Plugin API 1+
+- **Compatibility:** CrossNext firmware only (not stock CrossPoint or CrossFade)
 - **Supported Formats:** `.epub`, `.pdf`, `.txt`, `.mobi`, `.cbz`
 - **Download Folder:** `/books/GoogleDrive/` (customizable via `dest_dir` in `config.json`)
 - **Silent Session Refresh:** Automatically refreshes tokens after the initial QR code sign-in.
@@ -16,9 +19,9 @@ Browse folders and download ebooks and documents directly from your Google Drive
 ## Installation
 
 ### Option 1: Via Plugin Hub (Recommended)
-1. On your CrossPoint / Sticky device, go to **Settings → Plugins** (to enable plugins if not already enabled).
+1. On your CrossNext device, go to **Settings → Plugins** (to enable plugins if not already enabled).
 2. From Home, open **Plugins → Plugin Hub**.
-3. Locate **Google Drive** and tap **Install**.
+3. Locate **Google Drive** and tap **Install**. If it is not listed on CrossNext, update the firmware or use Option 2.
 
 ### Option 2: Manual Installation
 Copy the `google-drive.crosspoint-plugin` folder (renamed to `google-drive`) into one of these locations on your SD card:

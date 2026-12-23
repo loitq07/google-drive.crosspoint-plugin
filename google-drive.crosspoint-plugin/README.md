@@ -1,7 +1,11 @@
-# Google Drive Plugin for CrossPoint (reTerminal Sticky)
+# Google Drive Plugin for CrossNext (reTerminal Sticky)
 
 Duyệt thư mục và tải sách/tài liệu trực tiếp từ Google Drive về máy đọc sách bằng đăng nhập mã QR (OAuth 2.0 Device Code).  
-Browse and download ebooks and documents directly from your Google Drive to your CrossPoint / Sticky e-reader using QR code login.
+Browse and download ebooks and documents directly from your Google Drive to your CrossNext e-reader using QR code login.
+
+> [!IMPORTANT]
+> **Chỉ hỗ trợ firmware CrossNext.** CrossPoint gốc và CrossFade chưa có tính năng duyệt thư mục, phân trang bằng cursor và tự gia hạn token mà plugin cần, nên sẽ báo **"Failed to fetch feed"** dù bạn đã cấu hình đúng.  
+> **CrossNext firmware only.** Stock CrossPoint and CrossFade lack the folder navigation, cursor paging and token refresh this plugin needs, so they show **"Failed to fetch feed"** even with a correct setup.
 
 ## Tính năng / Features
 - **Đăng nhập bằng mã QR (OAuth 2.0 Device Code):** Quét mã QR trên màn hình E-ink bằng điện thoại để cấp quyền nhanh chóng.
@@ -17,7 +21,7 @@ Browse and download ebooks and documents directly from your Google Drive to your
 ### Cách 1: Qua Plugin Hub (Khuyên dùng)
 1. Trên máy đọc sách, vào **Cài đặt (Settings) → Plugin (Plugins)** để bật hệ thống plugin (nếu chưa bật).
 2. Từ màn hình chính, mở **Plugin → Plugin Hub**.
-3. Tìm **Google Drive** trong danh sách và nhấn **Cài đặt (Install)**.
+3. Tìm **Google Drive** trong danh sách và nhấn **Cài đặt (Install)**. Nếu máy chạy CrossNext mà không thấy plugin, hãy cập nhật firmware hoặc dùng Cách 2.
 
 ### Cách 2: Chép thủ công vào thẻ SD
 Copy thư mục `google-drive.crosspoint-plugin` (đổi tên thành `google-drive` nếu cần) vào **một trong các đường dẫn** sau trên thẻ SD:
@@ -118,6 +122,7 @@ Bạn cần điền `client_id` và `client_secret` vào file `config.json` tron
 
 | Lỗi gặp phải | Nguyên nhân & Cách khắc phục |
 |---|---|
+| **Failed to fetch feed** | Thường do máy chạy CrossPoint gốc hoặc CrossFade: hai firmware này chưa hỗ trợ plugin, tạo lại token hay cài lại plugin đều không khắc phục được. Nếu máy chạy CrossNext, hãy kiểm tra kết nối Wi-Fi rồi thử lại. |
 | **Đăng nhập thất bại / Sign-in failed** ngay khi mở | Kiểm tra lại `config.json` (đã điền đủ `client_id` và `client_secret` chưa, có đúng JSON không) và kiểm tra OAuth Client có đúng loại **TVs and Limited Input devices** không. |
 | **Điện thoại báo `Error 403: access_denied`** | Bạn chưa thêm địa chỉ Gmail đang đăng nhập vào danh sách **Test users** trong Google Cloud Console (mục Audience / OAuth consent screen). |
 | **Cảnh báo "Google hasn't verified this app"** | Bình thường đối với app cá nhân ở chế độ Testing — nhấn **Continue (Tiếp tục)** để xác nhận. |
